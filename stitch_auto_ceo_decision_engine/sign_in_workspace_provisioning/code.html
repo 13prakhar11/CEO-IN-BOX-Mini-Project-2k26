@@ -1,0 +1,1312 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auto-CEO OS — Sign in to your workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <style data-stitch-css-vh="d3d4f47b17e3a8af===
+    :root,
+    [data-theme=&#34;dark&#34;] {
+      --bg-canvas: #09090B;
+      --bg-surface: #111114;
+      --bg-raised: #18181C;
+      --bg-hover: #1F1F25;
+      --border-subtle: rgba(255, 255, 255, 0.11);
+      --border-strong: rgba(255, 255, 255, 0.20);
+      --text-primary: #FAFAFA;
+      --text-secondary: #A1A1AA;
+      --text-muted: #94949E;
+      --btn-primary-bg: #FAFAFA;
+      --btn-primary-fg: #09090B;
+      --btn-primary-hover: #E4E4E7;
+      --verdict-pass: #34D399;
+      --verdict-pass-bg: rgba(52, 211, 153, 0.10);
+      --verdict-pass-border: rgba(52, 211, 153, 0.25);
+      --verdict-review: #F87171;
+      --advisor-market: #A1A1AA;
+      --advisor-finance: #F59E0B;
+      --advisor-operations: #34D399;
+      --advisor-risk: #FB7185;
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.45);
+    }
+
+    [data-theme=&#34;light&#34;] {
+      --bg-canvas: #F5F5F6;
+      --bg-surface: #FFFFFF;
+      --bg-raised: #F4F4F5;
+      --bg-hover: #EBEBED;
+      --border-subtle: #E4E4E7;
+      --border-strong: #D4D4D8;
+      --text-primary: #09090B;
+      --text-secondary: #52525B;
+      --text-muted: #5A5A64;
+      --btn-primary-bg: #09090B;
+      --btn-primary-fg: #FFFFFF;
+      --btn-primary-hover: #27272A;
+      --verdict-pass: #059669;
+      --verdict-pass-bg: rgba(5, 150, 105, 0.08);
+      --verdict-pass-border: rgba(5, 150, 105, 0.24);
+      --verdict-review: #DC2626;
+      --advisor-market: #71717A;
+      --advisor-finance: #D97706;
+      --advisor-operations: #059669;
+      --advisor-risk: #E11D48;
+      --shadow-card: 0 1px 3px rgba(9, 9, 11, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100vh;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: &#39;Inter&#39;, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .mono {
+      font-family: &#39;JetBrains Mono&#39;, ui-monospace, SFMono-Regular, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .app-frame {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Header */
+    .top-header {
+      height: 56px;
+      padding: 0 32px;
+      border-bottom: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-name {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-tag {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 2px 7px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
+      background-color: var(--bg-raised);
+    }
+
+    .icon-btn {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-raised);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: background-color 120ms ease-out, color 120ms ease-out, border-color 120ms ease-out;
+    }
+
+    .icon-btn:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    /* Split Layout */
+    .split-main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 48px 32px;
+      align-items: center;
+    }
+
+    /* Left Column: Product Headline &amp; Live Preview */
+    .showcase-col {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hero-headline {
+      font-size: 34px;
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      max-width: 560px;
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      color: var(--text-secondary);
+      max-width: 520px;
+      line-height: 1.55;
+    }
+
+    .preview-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .preview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .thread-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .verdict-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--verdict-pass);
+      background-color: var(--verdict-pass-bg);
+      border: 1px solid var(--verdict-pass-border);
+    }
+
+    .verdict-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background-color: currentColor;
+    }
+
+    .advisor-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .advisor-mini {
+      background-color: var(--bg-raised);
+      border: 1px solid var(--border-subtle);
+      border-left-width: 2px;
+      border-radius: 6px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .advisor-mini--market { border-left-color: var(--advisor-market); }
+    .advisor-mini--finance { border-left-color: var(--advisor-finance); }
+    .advisor-mini--operations { border-left-color: var(--advisor-operations); }
+    .advisor-mini--risk { border-left-color: var(--advisor-risk); }
+
+    .advisor-mini-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .advisor-mini-metric {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .advisor-mini-body {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .chair-synthesis {
+      background-color: var(--bg-raised);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .chair-synthesis-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .chair-synthesis-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .chair-synthesis-text {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Right Column: Sign-in Card */
+    .auth-col {
+      display: flex;
+      justify-content: center;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .auth-card-head {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .auth-title {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .auth-subtitle {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .text-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-raised);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13px;
+      transition: border-color 120ms ease-out, background-color 120ms ease-out;
+    }
+
+    .text-input--password {
+      padding-right: 40px;
+    }
+
+    .text-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--border-strong);
+      background-color: var(--bg-surface);
+    }
+
+    .eye-toggle {
+      position: absolute;
+      right: 8px;
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .eye-toggle:hover {
+      color: var(--text-primary);
+    }
+
+    .primary-btn {
+      width: 100%;
+      height: 40px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background-color: var(--btn-primary-bg);
+      color: var(--btn-primary-fg);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 120ms ease-out, transform 120ms ease-out;
+    }
+
+    .primary-btn:hover {
+      background-color: var(--btn-primary-hover);
+    }
+
+    .primary-btn:active {
+      transform: translateY(1px);
+    }
+
+    .auth-links {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-secondary);
+      padding-top: 2px;
+    }
+
+    .text-link {
+      color: var(--text-primary);
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 1px;
+    }
+
+    .text-link:hover {
+      border-bottom-color: var(--text-primary);
+    }
+
+    .demo-disclosure {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 14px;
+    }
+
+    .demo-disclosure summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .demo-disclosure summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .demo-disclosure[open] summary {
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .demo-box {
+      background-color: var(--bg-raised);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+    }
+
+    .demo-creds {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      color: var(--text-secondary);
+    }
+
+    .demo-creds strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .fill-btn {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 4px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .fill-btn:hover {
+      border-color: var(--border-strong);
+    }
+
+    .auth-status {
+      display: none;
+      font-size: 12px;
+      padding: 9px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--verdict-pass-border);
+      background-color: var(--verdict-pass-bg);
+      color: var(--verdict-pass);
+    }
+
+    .auth-status.visible {
+      display: block;
+    }
+
+    @media (max-width: 960px) {
+      .split-main {
+        grid-template-columns: 1fr;
+        padding: 32px 20px;
+        gap: 32px;
+      }
+      .auth-col {
+        justify-content: flex-start;
+      }
+      .auth-card {
+        max-width: 100%;
+      }
+    }
+  ">
+    :root,
+    [data-theme="dark"] {
+      --bg-canvas: #09090B;
+      --bg-surface: #111114;
+      --bg-raised: #18181C;
+      --bg-hover: #1F1F25;
+      --border-subtle: rgba(255, 255, 255, 0.11);
+      --border-strong: rgba(255, 255, 255, 0.20);
+      --text-primary: #FAFAFA;
+      --text-secondary: #A1A1AA;
+      --text-muted: #94949E;
+      --btn-primary-bg: #FAFAFA;
+      --btn-primary-fg: #09090B;
+      --btn-primary-hover: #E4E4E7;
+      --verdict-pass: #34D399;
+      --verdict-pass-bg: rgba(52, 211, 153, 0.10);
+      --verdict-pass-border: rgba(52, 211, 153, 0.25);
+      --verdict-review: #F87171;
+      --advisor-market: #A1A1AA;
+      --advisor-finance: #F59E0B;
+      --advisor-operations: #34D399;
+      --advisor-risk: #FB7185;
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.45);
+    }
+
+    [data-theme="light"] {
+      --bg-canvas: #F5F5F6;
+      --bg-surface: #FFFFFF;
+      --bg-raised: #F4F4F5;
+      --bg-hover: #EBEBED;
+      --border-subtle: #E4E4E7;
+      --border-strong: #D4D4D8;
+      --text-primary: #09090B;
+      --text-secondary: #52525B;
+      --text-muted: #5A5A64;
+      --btn-primary-bg: #09090B;
+      --btn-primary-fg: #FFFFFF;
+      --btn-primary-hover: #27272A;
+      --verdict-pass: #059669;
+      --verdict-pass-bg: rgba(5, 150, 105, 0.08);
+      --verdict-pass-border: rgba(5, 150, 105, 0.24);
+      --verdict-review: #DC2626;
+      --advisor-market: #71717A;
+      --advisor-finance: #D97706;
+      --advisor-operations: #059669;
+      --advisor-risk: #E11D48;
+      --shadow-card: 0 1px 3px rgba(9, 9, 11, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 1024px;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .app-frame {
+      min-height: 1024px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Header */
+    .top-header {
+      height: 56px;
+      padding: 0 32px;
+      border-bottom: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-name {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-tag {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 2px 7px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
+      background-color: var(--bg-raised);
+    }
+
+    .icon-btn {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-raised);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: background-color 120ms ease-out, color 120ms ease-out, border-color 120ms ease-out;
+    }
+
+    .icon-btn:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    /* Split Layout */
+    .split-main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 48px 32px;
+      align-items: center;
+    }
+
+    /* Left Column: Product Headline & Live Preview */
+    .showcase-col {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hero-headline {
+      font-size: 34px;
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      max-width: 560px;
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      color: var(--text-secondary);
+      max-width: 520px;
+      line-height: 1.55;
+    }
+
+    .preview-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .preview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .thread-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .verdict-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--verdict-pass);
+      background-color: var(--verdict-pass-bg);
+      border: 1px solid var(--verdict-pass-border);
+    }
+
+    .verdict-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background-color: currentColor;
+    }
+
+    .advisor-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .advisor-mini {
+      background-color: var(--bg-raised);
+      border: 1px solid var(--border-subtle);
+      border-left-width: 2px;
+      border-radius: 6px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .advisor-mini--market { border-left-color: var(--advisor-market); }
+    .advisor-mini--finance { border-left-color: var(--advisor-finance); }
+    .advisor-mini--operations { border-left-color: var(--advisor-operations); }
+    .advisor-mini--risk { border-left-color: var(--advisor-risk); }
+
+    .advisor-mini-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .advisor-mini-metric {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .advisor-mini-body {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .chair-synthesis {
+      background-color: var(--bg-raised);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .chair-synthesis-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .chair-synthesis-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .chair-synthesis-text {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Right Column: Sign-in Card */
+    .auth-col {
+      display: flex;
+      justify-content: center;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .auth-card-head {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .auth-title {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .auth-subtitle {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .text-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-raised);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13px;
+      transition: border-color 120ms ease-out, background-color 120ms ease-out;
+    }
+
+    .text-input--password {
+      padding-right: 40px;
+    }
+
+    .text-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--border-strong);
+      background-color: var(--bg-surface);
+    }
+
+    .eye-toggle {
+      position: absolute;
+      right: 8px;
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .eye-toggle:hover {
+      color: var(--text-primary);
+    }
+
+    .primary-btn {
+      width: 100%;
+      height: 40px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background-color: var(--btn-primary-bg);
+      color: var(--btn-primary-fg);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 120ms ease-out, transform 120ms ease-out;
+    }
+
+    .primary-btn:hover {
+      background-color: var(--btn-primary-hover);
+    }
+
+    .primary-btn:active {
+      transform: translateY(1px);
+    }
+
+    .auth-links {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-secondary);
+      padding-top: 2px;
+    }
+
+    .text-link {
+      color: var(--text-primary);
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 1px;
+    }
+
+    .text-link:hover {
+      border-bottom-color: var(--text-primary);
+    }
+
+    .demo-disclosure {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 14px;
+    }
+
+    .demo-disclosure summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .demo-disclosure summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .demo-disclosure[open] summary {
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .demo-box {
+      background-color: var(--bg-raised);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+    }
+
+    .demo-creds {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      color: var(--text-secondary);
+    }
+
+    .demo-creds strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .fill-btn {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 4px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .fill-btn:hover {
+      border-color: var(--border-strong);
+    }
+
+    .auth-status {
+      display: none;
+      font-size: 12px;
+      padding: 9px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--verdict-pass-border);
+      background-color: var(--verdict-pass-bg);
+      color: var(--verdict-pass);
+    }
+
+    .auth-status.visible {
+      display: block;
+    }
+
+    @media (max-width: 960px) {
+      .split-main {
+        grid-template-columns: 1fr;
+        padding: 32px 20px;
+        gap: 32px;
+      }
+      .auth-col {
+        justify-content: flex-start;
+      }
+      .auth-card {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-frame">
+    <header class="top-header">
+      <a href="#" class="brand-lockup" aria-label="Auto-CEO OS">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.5"></rect>
+          <path d="M12 6.5L17.5 16.5H14.6L12 11.6L9.4 16.5H6.5L12 6.5Z" fill="currentColor"></path>
+          <rect x="10.75" y="14.5" width="2.5" height="2" fill="currentColor"></rect>
+        </svg>
+        <span class="brand-name">Auto-CEO OS</span>
+        <span class="brand-tag mono">v2.4</span>
+      </a>
+
+      <button type="button" id="themeToggleBtn" class="icon-btn" aria-label="Toggle color theme">
+        <svg id="themeIconSun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg id="themeIconMoon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <span id="themeToggleLabel">Light mode</span>
+      </button>
+    </header>
+
+    <main class="split-main">
+      <section class="showcase-col" aria-label="Platform overview and live session preview">
+        <div class="hero-copy">
+          <h1 class="hero-headline">Executive decision intelligence with built-in governance</h1>
+          <p class="hero-sub">Four specialized AI advisors analyze corporate crises in parallel, a CEO Chair synthesizes the board resolution, and an independent Governance Judge audits every figure.</p>
+        </div>
+
+        <article class="preview-card" aria-label="Live board session preview">
+          <div class="preview-header">
+            <span class="thread-label mono">Thread: Q4_SUPPLY_ALLOCATION</span>
+            <span class="verdict-pill mono">
+              <span class="verdict-dot" aria-hidden="true"></span>
+              Judge verified · 96%
+            </span>
+          </div>
+
+          <div class="advisor-grid">
+            <div class="advisor-mini advisor-mini--market">
+              <div class="advisor-mini-head">
+                <span>Market</span>
+                <span class="advisor-mini-metric mono">-4.2% share risk</span>
+              </div>
+              <p class="advisor-mini-body">Tier-1 OEM contracts face $18.4M SLA penalty exposure if shipments slip past Nov 18.</p>
+            </div>
+
+            <div class="advisor-mini advisor-mini--finance">
+              <div class="advisor-mini-head">
+                <span>Finance</span>
+                <span class="advisor-mini-metric mono">$11.2M cap</span>
+              </div>
+              <p class="advisor-mini-body">Air-freight bridge preserves $34.0M Q4 EBITDA margin against 210 bps spot-rate drag.</p>
+            </div>
+
+            <div class="advisor-mini advisor-mini--operations">
+              <div class="advisor-mini-head">
+                <span>Operations</span>
+                <span class="advisor-mini-metric mono">72h reroute</span>
+              </div>
+              <p class="advisor-mini-body">Rotterdam-to-Leipzig rail corridor clears 68% of backlog without overtime tooling.</p>
+            </div>
+
+            <div class="advisor-mini advisor-mini--risk">
+              <div class="advisor-mini-head">
+                <span>Risk</span>
+                <span class="advisor-mini-metric mono">ISO-22301</span>
+              </div>
+              <p class="advisor-mini-body">Dual-source customs bond mitigates single-port detention and preserves audit compliance.</p>
+            </div>
+          </div>
+
+          <div class="chair-synthesis">
+            <div class="chair-synthesis-head">
+              <span>CEO Chair synthesis</span>
+              <span class="chair-synthesis-meta mono">Consensus 88% · 4/4 aligned</span>
+            </div>
+            <p class="chair-synthesis-text">Approve $7.8M expedited air-and-rail split for Tier-1 OEM SKUs while invoking secondary customs bond; hold $3.4M contingency reserve.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="auth-col" aria-label="Workspace sign in">
+        <div class="auth-card">
+          <div class="auth-card-head">
+            <h2 class="auth-title">Sign in to your workspace</h2>
+            <p class="auth-subtitle">Enter your tenant credentials to access the executive war room.</p>
+          </div>
+
+          <form class="auth-form" id="loginForm" action="/login" method="POST" novalidate>
+            <div class="field-group">
+              <label class="field-label" for="loginUsername">Workspace username</label>
+              <input type="text" id="loginUsername" name="username" class="text-input" placeholder="e.g. client1" autocomplete="username" required>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="loginPassword">Password</label>
+              <div class="input-wrap">
+                <input type="password" id="loginPassword" name="password" class="text-input text-input--password" placeholder="Enter your password" autocomplete="current-password" required>
+                <button type="button" id="togglePasswordBtn" class="eye-toggle" aria-label="Show password" aria-pressed="false">
+                  <svg id="eyeOpenIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                  <svg id="eyeClosedIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                    <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path>
+                    <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"></path>
+                    <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path>
+                    <line x1="2" y1="2" x2="22" y2="22"></line>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div id="authStatus" class="auth-status" role="status"></div>
+
+            <button type="submit" class="primary-btn">Sign in</button>
+          </form>
+
+          <div class="auth-links">
+            <span>New enterprise tenant?</span>
+            <a href="#provision" id="createTenantLink" class="text-link">Create tenant account</a>
+          </div>
+
+          <details class="demo-disclosure">
+            <summary>
+              <span>Demo workspace credentials</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="demo-box">
+              <div class="demo-creds mono">
+                <span>user: <strong>client1</strong></span>
+                <span>pass: <strong>admin</strong></span>
+              </div>
+              <button type="button" id="fillDemoBtn" class="fill-btn">Fill</button>
+            </div>
+          </details>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const THEME_KEY = 'autoceo-noir-theme';
+      const root = document.documentElement;
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const themeToggleLabel = document.getElementById('themeToggleLabel');
+      const sunIcon = document.getElementById('themeIconSun');
+      const moonIcon = document.getElementById('themeIconMoon');
+
+      function applyTheme(theme) {
+        const next = theme === 'light' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        if (next === 'dark') {
+          sunIcon.style.display = 'inline-block';
+          moonIcon.style.display = 'none';
+          themeToggleLabel.textContent = 'Light mode';
+        } else {
+          sunIcon.style.display = 'none';
+          moonIcon.style.display = 'inline-block';
+          themeToggleLabel.textContent = 'Dark mode';
+        }
+        try {
+          localStorage.setItem(THEME_KEY, next);
+        } catch (err) {}
+      }
+
+      let savedTheme = 'dark';
+      try {
+        savedTheme = localStorage.getItem(THEME_KEY) || 'dark';
+      } catch (err) {}
+      applyTheme(savedTheme);
+
+      themeToggleBtn.addEventListener('click', function () {
+        const current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+      });
+
+      const passwordInput = document.getElementById('loginPassword');
+      const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+      const eyeOpenIcon = document.getElementById('eyeOpenIcon');
+      const eyeClosedIcon = document.getElementById('eyeClosedIcon');
+
+      togglePasswordBtn.addEventListener('click', function () {
+        const isHidden = passwordInput.type === 'password';
+        passwordInput.type = isHidden ? 'text' : 'password';
+        togglePasswordBtn.setAttribute('aria-pressed', String(isHidden));
+        togglePasswordBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+        eyeOpenIcon.style.display = isHidden ? 'none' : 'block';
+        eyeClosedIcon.style.display = isHidden ? 'block' : 'none';
+      });
+
+      const fillDemoBtn = document.getElementById('fillDemoBtn');
+      const usernameInput = document.getElementById('loginUsername');
+      fillDemoBtn.addEventListener('click', function () {
+        usernameInput.value = 'client1';
+        passwordInput.value = 'admin';
+        usernameInput.focus();
+      });
+
+      const loginForm = document.getElementById('loginForm');
+      const authStatus = document.getElementById('authStatus');
+      loginForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const user = usernameInput.value.trim() || 'client1';
+        authStatus.textContent = 'Authenticated as "' + user + '". Routing to Executive War Room...';
+        authStatus.classList.add('visible');
+      });
+    })();
+  </script>
+
+
+</body></html>
