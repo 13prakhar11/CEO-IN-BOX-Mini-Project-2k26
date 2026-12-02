@@ -1,17 +1,17 @@
 <!DOCTYPE html><html lang="en" data-theme="dark"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Auto-CEO OS — Executive War Room</title>
+  <title>Auto-CEO OS — Sign in to your workspace</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <style data-stitch-css-vh="fa86b4de92ee9f5d===
+  <style data-stitch-css-vh="d3d4f47b17e3a8af===
     :root,
     [data-theme=&#34;dark&#34;] {
       --bg-canvas: #09090B;
       --bg-surface: #111114;
       --bg-raised: #18181C;
-      --bg-hover: #202026;
+      --bg-hover: #1F1F25;
       --border-subtle: rgba(255, 255, 255, 0.11);
       --border-strong: rgba(255, 255, 255, 0.20);
       --text-primary: #FAFAFA;
@@ -24,13 +24,11 @@
       --verdict-pass-bg: rgba(52, 211, 153, 0.10);
       --verdict-pass-border: rgba(52, 211, 153, 0.25);
       --verdict-review: #F87171;
-      --verdict-review-bg: rgba(248, 113, 113, 0.10);
-      --verdict-review-border: rgba(248, 113, 113, 0.25);
       --advisor-market: #A1A1AA;
       --advisor-finance: #F59E0B;
       --advisor-operations: #34D399;
       --advisor-risk: #FB7185;
-      --ring-track: rgba(255, 255, 255, 0.10);
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.45);
     }
 
     [data-theme=&#34;light&#34;] {
@@ -50,13 +48,11 @@
       --verdict-pass-bg: rgba(5, 150, 105, 0.08);
       --verdict-pass-border: rgba(5, 150, 105, 0.24);
       --verdict-review: #DC2626;
-      --verdict-review-bg: rgba(220, 38, 38, 0.08);
-      --verdict-review-border: rgba(220, 38, 38, 0.24);
       --advisor-market: #71717A;
       --advisor-finance: #D97706;
       --advisor-operations: #059669;
       --advisor-risk: #E11D48;
-      --ring-track: #E4E4E7;
+      --shadow-card: 0 1px 3px rgba(9, 9, 11, 0.06);
     }
 
     *, *::before, *::after {
@@ -73,6 +69,7 @@
       font-size: 14px;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
     .mono {
@@ -80,36 +77,29 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* App Shell */
-    .shell {
+    .app-frame {
       min-height: 100vh;
-      display: grid;
-      grid-template-columns: 236px 1fr;
+      display: flex;
+      flex-direction: column;
     }
 
-    .sidebar {
-      min-height: 100vh;
+    /* Top Header */
+    .top-header {
+      height: 56px;
+      padding: 0 32px;
+      border-bottom: 1px solid var(--border-subtle);
       background-color: var(--bg-surface);
-      border-right: 1px solid var(--border-subtle);
-      padding: 16px 14px;
       display: flex;
-      flex-direction: column;
+      align-items: center;
       justify-content: space-between;
-    }
-
-    .sidebar-top {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
     }
 
     .brand-lockup {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 4px 8px;
-      color: var(--text-primary);
       text-decoration: none;
+      color: var(--text-primary);
     }
 
     .brand-name {
@@ -118,117 +108,19 @@
       letter-spacing: -0.02em;
     }
 
-    .nav-list {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .nav-label {
+    .brand-tag {
       font-size: 11px;
       font-weight: 500;
       color: var(--text-muted);
-      padding: 0 10px 6px;
-    }
-
-    .nav-link {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 9px 10px;
-      border-radius: 6px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      text-decoration: none;
-      border: 1px solid transparent;
-      transition: background-color 120ms ease-out, color 120ms ease-out;
-    }
-
-    .nav-link:hover {
-      background-color: var(--bg-raised);
-      color: var(--text-primary);
-    }
-
-    .nav-link.active {
-      background-color: var(--bg-raised);
-      color: var(--text-primary);
-      border-color: var(--border-subtle);
-    }
-
-    .sidebar-status {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 12px;
-      border-radius: 9999px;
+      padding: 2px 7px;
       border: 1px solid var(--border-subtle);
+      border-radius: 4px;
       background-color: var(--bg-raised);
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text-secondary);
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 9999px;
-      background-color: var(--verdict-pass);
-      flex-shrink: 0;
-    }
-
-    /* Main Column */
-    .main-area {
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .topbar {
-      height: 56px;
-      padding: 0 24px;
-      border-bottom: 1px solid var(--border-subtle);
-      background-color: var(--bg-surface);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .breadcrumb {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    .breadcrumb-current {
-      color: var(--text-primary);
-      font-weight: 500;
-    }
-
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .clock-pill {
-      height: 32px;
-      padding: 0 10px;
-      border-radius: 6px;
-      border: 1px solid var(--border-subtle);
-      background-color: var(--bg-raised);
-      color: var(--text-secondary);
-      font-size: 12px;
-      display: inline-flex;
-      align-items: center;
     }
 
     .icon-btn {
-      height: 32px;
-      padding: 0 10px;
+      height: 34px;
+      padding: 0 12px;
       border-radius: 6px;
       border: 1px solid var(--border-subtle);
       background-color: var(--bg-raised);
@@ -238,7 +130,7 @@
       font-weight: 500;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       cursor: pointer;
       transition: background-color 120ms ease-out, color 120ms ease-out, border-color 120ms ease-out;
     }
@@ -249,180 +141,207 @@
       border-color: var(--border-strong);
     }
 
-    .tenant-menu-wrap {
-      position: relative;
-    }
-
-    .tenant-btn {
-      height: 32px;
-      padding: 0 10px;
-      border-radius: 6px;
-      border: 1px solid var(--border-subtle);
-      background-color: var(--bg-raised);
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-    }
-
-    .tenant-avatar {
-      width: 18px;
-      height: 18px;
-      border-radius: 4px;
-      background-color: var(--btn-primary-bg);
-      color: var(--btn-primary-fg);
-      font-size: 10px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .tenant-dropdown {
-      position: absolute;
-      top: calc(100% + 6px);
-      right: 0;
-      width: 210px;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      padding: 6px;
-      display: none;
-      flex-direction: column;
-      gap: 2px;
-      z-index: 40;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
-    }
-
-    .tenant-dropdown.open {
-      display: flex;
-    }
-
-    .dropdown-meta {
-      padding: 6px 8px;
-      border-bottom: 1px solid var(--border-subtle);
-      margin-bottom: 4px;
-    }
-
-    .dropdown-meta-title {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .dropdown-meta-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .dropdown-item {
-      padding: 7px 8px;
-      border-radius: 5px;
-      font-size: 12px;
-      color: var(--text-secondary);
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      background: transparent;
-      border: none;
-      font-family: inherit;
-      width: 100%;
-      text-align: left;
-    }
-
-    .dropdown-item:hover {
-      background-color: var(--bg-raised);
-      color: var(--text-primary);
-    }
-
-    /* War Room Two-Column Workspace */
-    .workspace-grid {
+    /* Split Layout */
+    .split-main {
       flex: 1;
       display: grid;
-      grid-template-columns: 400px 1fr;
-      align-items: start;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 48px 32px;
+      align-items: center;
     }
 
-    /* Left Briefing Panel */
-    .brief-panel {
-      border-right: 1px solid var(--border-subtle);
+    /* Left Column: Product Headline &amp; Live Preview */
+    .showcase-col {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hero-headline {
+      font-size: 34px;
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      max-width: 560px;
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      color: var(--text-secondary);
+      max-width: 520px;
+      line-height: 1.55;
+    }
+
+    .preview-card {
       background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
       padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
-      min-height: calc(100vh - 56px);
+      gap: 16px;
+      box-shadow: var(--shadow-card);
     }
 
-    .panel-header {
+    .preview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .thread-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .verdict-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--verdict-pass);
+      background-color: var(--verdict-pass-bg);
+      border: 1px solid var(--verdict-pass-border);
+    }
+
+    .verdict-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background-color: currentColor;
+    }
+
+    .advisor-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .advisor-mini {
+      background-color: var(--bg-raised);
+      border: 1px solid var(--border-subtle);
+      border-left-width: 2px;
+      border-radius: 6px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       gap: 4px;
     }
 
-    .panel-title {
-      font-size: 16px;
+    .advisor-mini--market { border-left-color: var(--advisor-market); }
+    .advisor-mini--finance { border-left-color: var(--advisor-finance); }
+    .advisor-mini--operations { border-left-color: var(--advisor-operations); }
+    .advisor-mini--risk { border-left-color: var(--advisor-risk); }
+
+    .advisor-mini-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .advisor-mini-metric {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .advisor-mini-body {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .chair-synthesis {
+      background-color: var(--bg-raised);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .chair-synthesis-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .chair-synthesis-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .chair-synthesis-text {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Right Column: Sign-in Card */
+    .auth-col {
+      display: flex;
+      justify-content: center;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .auth-card-head {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .auth-title {
+      font-size: 20px;
       font-weight: 600;
       letter-spacing: -0.02em;
       color: var(--text-primary);
     }
 
-    .panel-sub {
-      font-size: 12px;
+    .auth-subtitle {
+      font-size: 13px;
       color: var(--text-secondary);
     }
 
-    .preset-stack {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .preset-card {
-      background-color: var(--bg-raised);
-      border: 1px solid var(--border-subtle);
-      border-radius: 6px;
-      padding: 10px;
-      text-align: left;
-      cursor: pointer;
-      font-family: inherit;
+    .auth-form {
       display: flex;
       flex-direction: column;
-      gap: 3px;
-      transition: border-color 120ms ease-out, background-color 120ms ease-out;
-    }
-
-    .preset-card:hover {
-      border-color: var(--border-strong);
-      background-color: var(--bg-hover);
-    }
-
-    .preset-card.active {
-      border-color: var(--text-primary);
-    }
-
-    .preset-name {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-primary);
-      line-height: 1.3;
-    }
-
-    .preset-tag {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .brief-form {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      gap: 16px;
     }
 
     .field-group {
@@ -437,9 +356,16 @@
       color: var(--text-secondary);
     }
 
-    .text-input,
-    .textarea-input {
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .text-input {
       width: 100%;
+      height: 40px;
+      padding: 0 12px;
       border-radius: 6px;
       border: 1px solid var(--border-subtle);
       background-color: var(--bg-raised);
@@ -449,23 +375,37 @@
       transition: border-color 120ms ease-out, background-color 120ms ease-out;
     }
 
-    .text-input {
-      height: 38px;
-      padding: 0 11px;
+    .text-input--password {
+      padding-right: 40px;
     }
 
-    .textarea-input {
-      min-height: 76px;
-      padding: 9px 11px;
-      line-height: 1.45;
-      resize: vertical;
+    .text-input::placeholder {
+      color: var(--text-muted);
     }
 
-    .text-input:focus,
-    .textarea-input:focus {
+    .text-input:focus {
       outline: none;
       border-color: var(--border-strong);
       background-color: var(--bg-surface);
+    }
+
+    .eye-toggle {
+      position: absolute;
+      right: 8px;
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .eye-toggle:hover {
+      color: var(--text-primary);
     }
 
     .primary-btn {
@@ -479,10 +419,6 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
       transition: background-color 120ms ease-out, transform 120ms ease-out;
     }
 
@@ -494,381 +430,121 @@
       transform: translateY(1px);
     }
 
-    /* Right Deliberation &amp; Memo Stage */
-    .stage-panel {
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      min-width: 0;
-    }
-
-    .pipeline-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 14px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .pipeline-head {
+    .auth-links {
       display: flex;
       align-items: center;
       justify-content: space-between;
       font-size: 12px;
       color: var(--text-secondary);
+      padding-top: 2px;
     }
 
-    .pipeline-title {
-      font-weight: 600;
+    .text-link {
       color: var(--text-primary);
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 1px;
     }
 
-    .pipeline-svg {
-      width: 100%;
-      height: auto;
+    .text-link:hover {
+      border-bottom-color: var(--text-primary);
+    }
+
+    .demo-disclosure {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 14px;
+    }
+
+    .demo-disclosure summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .demo-disclosure summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .demo-disclosure[open] summary {
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .demo-box {
+      background-color: var(--bg-raised);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+    }
+
+    .demo-creds {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      color: var(--text-secondary);
+    }
+
+    .demo-creds strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .fill-btn {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 4px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .fill-btn:hover {
+      border-color: var(--border-strong);
+    }
+
+    .auth-status {
+      display: none;
+      font-size: 12px;
+      padding: 9px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--verdict-pass-border);
+      background-color: var(--verdict-pass-bg);
+      color: var(--verdict-pass);
+    }
+
+    .auth-status.visible {
       display: block;
     }
 
-    .stage-box {
-      display: none;
-    }
-
-    .stage-box.active {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .idle-card,
-    .running-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 36px 24px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .idle-title {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .idle-desc {
-      font-size: 13px;
-      color: var(--text-secondary);
-      max-width: 440px;
-    }
-
-    /* Executive Memo Output Card */
-    .memo-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .memo-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .memo-eyebrow {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
-
-    .memo-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .secondary-btn {
-      height: 30px;
-      padding: 0 11px;
-      border-radius: 6px;
-      border: 1px solid var(--border-subtle);
-      background-color: var(--bg-raised);
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-    }
-
-    .secondary-btn:hover {
-      border-color: var(--border-strong);
-      background-color: var(--bg-hover);
-    }
-
-    .resolution-headline {
-      font-size: 19px;
-      font-weight: 600;
-      line-height: 1.3;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-    }
-
-    .confidence-block {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .confidence-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-    }
-
-    .confidence-label {
-      color: var(--text-secondary);
-      font-weight: 500;
-    }
-
-    .confidence-val {
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 6px;
-      border-radius: 9999px;
-      background-color: var(--bg-raised);
-      border: 1px solid var(--border-subtle);
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 88%;
-      background-color: var(--text-primary);
-      border-radius: 9999px;
-      transition: width 250ms ease-out;
-    }
-
-    .tradeoff-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    .tradeoff-box {
-      background-color: var(--bg-raised);
-      border: 1px solid var(--border-subtle);
-      border-radius: 6px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .tradeoff-title {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .tradeoff-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .tradeoff-list li {
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      line-height: 1.45;
-      padding-left: 12px;
-      position: relative;
-    }
-
-    .tradeoff-list li::before {
-      content: &#34;&#34;;
-      position: absolute;
-      left: 0;
-      top: 7px;
-      width: 4px;
-      height: 4px;
-      border-radius: 9999px;
-      background-color: var(--text-muted);
-    }
-
-    /* Governance Judge Verdict Card */
-    .judge-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .judge-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .judge-main {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      flex: 1;
-    }
-
-    .judge-title-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .judge-title {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .verdict-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 2px 10px;
-      border-radius: 9999px;
-      font-size: 12px;
-      font-weight: 500;
-    }
-
-    .verdict-pill--pass {
-      color: var(--verdict-pass);
-      background-color: var(--verdict-pass-bg);
-      border: 1px solid var(--verdict-pass-border);
-    }
-
-    .judge-critique {
-      font-size: 13px;
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
-
-    .ring-wrap {
-      position: relative;
-      width: 72px;
-      height: 72px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .ring-label {
-      position: absolute;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    /* Collapsible Audit Trail Accordion */
-    .audit-accordion {
-      border-top: 1px solid var(--border-subtle);
-      padding-top: 12px;
-    }
-
-    .audit-trigger {
-      width: 100%;
-      background: transparent;
-      border: none;
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 500;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      padding: 4px 0;
-    }
-
-    .audit-panel {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .audit-panel[hidden] {
-      display: none;
-    }
-
-    .advisor-card {
-      background-color: var(--bg-raised);
-      border: 1px solid var(--border-subtle);
-      border-left-width: 2px;
-      border-radius: 6px;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .advisor-card--market { border-left-color: var(--advisor-market); }
-    .advisor-card--finance { border-left-color: var(--advisor-finance); }
-    .advisor-card--operations { border-left-color: var(--advisor-operations); }
-    .advisor-card--risk { border-left-color: var(--advisor-risk); }
-
-    .advisor-card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .advisor-card-tag {
-      font-size: 11px;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    .advisor-card-body {
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      line-height: 1.45;
-    }
-
-    @media (max-width: 1080px) {
-      .workspace-grid {
+    @media (max-width: 960px) {
+      .split-main {
         grid-template-columns: 1fr;
+        padding: 32px 20px;
+        gap: 32px;
       }
-      .brief-panel {
-        border-right: none;
-        border-bottom: 1px solid var(--border-subtle);
-        min-height: auto;
+      .auth-col {
+        justify-content: flex-start;
+      }
+      .auth-card {
+        max-width: 100%;
       }
     }
   ">
@@ -877,7 +553,7 @@
       --bg-canvas: #09090B;
       --bg-surface: #111114;
       --bg-raised: #18181C;
-      --bg-hover: #202026;
+      --bg-hover: #1F1F25;
       --border-subtle: rgba(255, 255, 255, 0.11);
       --border-strong: rgba(255, 255, 255, 0.20);
       --text-primary: #FAFAFA;
@@ -890,13 +566,11 @@
       --verdict-pass-bg: rgba(52, 211, 153, 0.10);
       --verdict-pass-border: rgba(52, 211, 153, 0.25);
       --verdict-review: #F87171;
-      --verdict-review-bg: rgba(248, 113, 113, 0.10);
-      --verdict-review-border: rgba(248, 113, 113, 0.25);
       --advisor-market: #A1A1AA;
       --advisor-finance: #F59E0B;
       --advisor-operations: #34D399;
       --advisor-risk: #FB7185;
-      --ring-track: rgba(255, 255, 255, 0.10);
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.45);
     }
 
     [data-theme="light"] {
@@ -916,13 +590,11 @@
       --verdict-pass-bg: rgba(5, 150, 105, 0.08);
       --verdict-pass-border: rgba(5, 150, 105, 0.24);
       --verdict-review: #DC2626;
-      --verdict-review-bg: rgba(220, 38, 38, 0.08);
-      --verdict-review-border: rgba(220, 38, 38, 0.24);
       --advisor-market: #71717A;
       --advisor-finance: #D97706;
       --advisor-operations: #059669;
       --advisor-risk: #E11D48;
-      --ring-track: #E4E4E7;
+      --shadow-card: 0 1px 3px rgba(9, 9, 11, 0.06);
     }
 
     *, *::before, *::after {
@@ -939,6 +611,7 @@
       font-size: 14px;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
     .mono {
@@ -946,36 +619,29 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* App Shell */
-    .shell {
+    .app-frame {
       min-height: 1024px;
-      display: grid;
-      grid-template-columns: 236px 1fr;
+      display: flex;
+      flex-direction: column;
     }
 
-    .sidebar {
-      min-height: 1024px;
+    /* Top Header */
+    .top-header {
+      height: 56px;
+      padding: 0 32px;
+      border-bottom: 1px solid var(--border-subtle);
       background-color: var(--bg-surface);
-      border-right: 1px solid var(--border-subtle);
-      padding: 16px 14px;
       display: flex;
-      flex-direction: column;
+      align-items: center;
       justify-content: space-between;
-    }
-
-    .sidebar-top {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
     }
 
     .brand-lockup {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 4px 8px;
-      color: var(--text-primary);
       text-decoration: none;
+      color: var(--text-primary);
     }
 
     .brand-name {
@@ -984,117 +650,19 @@
       letter-spacing: -0.02em;
     }
 
-    .nav-list {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .nav-label {
+    .brand-tag {
       font-size: 11px;
       font-weight: 500;
       color: var(--text-muted);
-      padding: 0 10px 6px;
-    }
-
-    .nav-link {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 9px 10px;
-      border-radius: 6px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      text-decoration: none;
-      border: 1px solid transparent;
-      transition: background-color 120ms ease-out, color 120ms ease-out;
-    }
-
-    .nav-link:hover {
-      background-color: var(--bg-raised);
-      color: var(--text-primary);
-    }
-
-    .nav-link.active {
-      background-color: var(--bg-raised);
-      color: var(--text-primary);
-      border-color: var(--border-subtle);
-    }
-
-    .sidebar-status {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 12px;
-      border-radius: 9999px;
+      padding: 2px 7px;
       border: 1px solid var(--border-subtle);
+      border-radius: 4px;
       background-color: var(--bg-raised);
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text-secondary);
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 9999px;
-      background-color: var(--verdict-pass);
-      flex-shrink: 0;
-    }
-
-    /* Main Column */
-    .main-area {
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .topbar {
-      height: 56px;
-      padding: 0 24px;
-      border-bottom: 1px solid var(--border-subtle);
-      background-color: var(--bg-surface);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .breadcrumb {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    .breadcrumb-current {
-      color: var(--text-primary);
-      font-weight: 500;
-    }
-
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .clock-pill {
-      height: 32px;
-      padding: 0 10px;
-      border-radius: 6px;
-      border: 1px solid var(--border-subtle);
-      background-color: var(--bg-raised);
-      color: var(--text-secondary);
-      font-size: 12px;
-      display: inline-flex;
-      align-items: center;
     }
 
     .icon-btn {
-      height: 32px;
-      padding: 0 10px;
+      height: 34px;
+      padding: 0 12px;
       border-radius: 6px;
       border: 1px solid var(--border-subtle);
       background-color: var(--bg-raised);
@@ -1104,7 +672,7 @@
       font-weight: 500;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       cursor: pointer;
       transition: background-color 120ms ease-out, color 120ms ease-out, border-color 120ms ease-out;
     }
@@ -1115,180 +683,207 @@
       border-color: var(--border-strong);
     }
 
-    .tenant-menu-wrap {
-      position: relative;
-    }
-
-    .tenant-btn {
-      height: 32px;
-      padding: 0 10px;
-      border-radius: 6px;
-      border: 1px solid var(--border-subtle);
-      background-color: var(--bg-raised);
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-    }
-
-    .tenant-avatar {
-      width: 18px;
-      height: 18px;
-      border-radius: 4px;
-      background-color: var(--btn-primary-bg);
-      color: var(--btn-primary-fg);
-      font-size: 10px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .tenant-dropdown {
-      position: absolute;
-      top: calc(100% + 6px);
-      right: 0;
-      width: 210px;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      padding: 6px;
-      display: none;
-      flex-direction: column;
-      gap: 2px;
-      z-index: 40;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
-    }
-
-    .tenant-dropdown.open {
-      display: flex;
-    }
-
-    .dropdown-meta {
-      padding: 6px 8px;
-      border-bottom: 1px solid var(--border-subtle);
-      margin-bottom: 4px;
-    }
-
-    .dropdown-meta-title {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .dropdown-meta-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .dropdown-item {
-      padding: 7px 8px;
-      border-radius: 5px;
-      font-size: 12px;
-      color: var(--text-secondary);
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      background: transparent;
-      border: none;
-      font-family: inherit;
-      width: 100%;
-      text-align: left;
-    }
-
-    .dropdown-item:hover {
-      background-color: var(--bg-raised);
-      color: var(--text-primary);
-    }
-
-    /* War Room Two-Column Workspace */
-    .workspace-grid {
+    /* Split Layout */
+    .split-main {
       flex: 1;
       display: grid;
-      grid-template-columns: 400px 1fr;
-      align-items: start;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 48px 32px;
+      align-items: center;
     }
 
-    /* Left Briefing Panel */
-    .brief-panel {
-      border-right: 1px solid var(--border-subtle);
+    /* Left Column: Product Headline & Live Preview */
+    .showcase-col {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hero-headline {
+      font-size: 34px;
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      max-width: 560px;
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      color: var(--text-secondary);
+      max-width: 520px;
+      line-height: 1.55;
+    }
+
+    .preview-card {
       background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
       padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
-      min-height: calc(1024px - 56px);
+      gap: 16px;
+      box-shadow: var(--shadow-card);
     }
 
-    .panel-header {
+    .preview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .thread-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .verdict-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--verdict-pass);
+      background-color: var(--verdict-pass-bg);
+      border: 1px solid var(--verdict-pass-border);
+    }
+
+    .verdict-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background-color: currentColor;
+    }
+
+    .advisor-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .advisor-mini {
+      background-color: var(--bg-raised);
+      border: 1px solid var(--border-subtle);
+      border-left-width: 2px;
+      border-radius: 6px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       gap: 4px;
     }
 
-    .panel-title {
-      font-size: 16px;
+    .advisor-mini--market { border-left-color: var(--advisor-market); }
+    .advisor-mini--finance { border-left-color: var(--advisor-finance); }
+    .advisor-mini--operations { border-left-color: var(--advisor-operations); }
+    .advisor-mini--risk { border-left-color: var(--advisor-risk); }
+
+    .advisor-mini-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .advisor-mini-metric {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .advisor-mini-body {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .chair-synthesis {
+      background-color: var(--bg-raised);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .chair-synthesis-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .chair-synthesis-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .chair-synthesis-text {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Right Column: Sign-in Card */
+    .auth-col {
+      display: flex;
+      justify-content: center;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .auth-card-head {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .auth-title {
+      font-size: 20px;
       font-weight: 600;
       letter-spacing: -0.02em;
       color: var(--text-primary);
     }
 
-    .panel-sub {
-      font-size: 12px;
+    .auth-subtitle {
+      font-size: 13px;
       color: var(--text-secondary);
     }
 
-    .preset-stack {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .preset-card {
-      background-color: var(--bg-raised);
-      border: 1px solid var(--border-subtle);
-      border-radius: 6px;
-      padding: 10px;
-      text-align: left;
-      cursor: pointer;
-      font-family: inherit;
+    .auth-form {
       display: flex;
       flex-direction: column;
-      gap: 3px;
-      transition: border-color 120ms ease-out, background-color 120ms ease-out;
-    }
-
-    .preset-card:hover {
-      border-color: var(--border-strong);
-      background-color: var(--bg-hover);
-    }
-
-    .preset-card.active {
-      border-color: var(--text-primary);
-    }
-
-    .preset-name {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-primary);
-      line-height: 1.3;
-    }
-
-    .preset-tag {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .brief-form {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      gap: 16px;
     }
 
     .field-group {
@@ -1303,9 +898,16 @@
       color: var(--text-secondary);
     }
 
-    .text-input,
-    .textarea-input {
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .text-input {
       width: 100%;
+      height: 40px;
+      padding: 0 12px;
       border-radius: 6px;
       border: 1px solid var(--border-subtle);
       background-color: var(--bg-raised);
@@ -1315,23 +917,37 @@
       transition: border-color 120ms ease-out, background-color 120ms ease-out;
     }
 
-    .text-input {
-      height: 38px;
-      padding: 0 11px;
+    .text-input--password {
+      padding-right: 40px;
     }
 
-    .textarea-input {
-      min-height: 76px;
-      padding: 9px 11px;
-      line-height: 1.45;
-      resize: vertical;
+    .text-input::placeholder {
+      color: var(--text-muted);
     }
 
-    .text-input:focus,
-    .textarea-input:focus {
+    .text-input:focus {
       outline: none;
       border-color: var(--border-strong);
       background-color: var(--bg-surface);
+    }
+
+    .eye-toggle {
+      position: absolute;
+      right: 8px;
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .eye-toggle:hover {
+      color: var(--text-primary);
     }
 
     .primary-btn {
@@ -1345,10 +961,6 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
       transition: background-color 120ms ease-out, transform 120ms ease-out;
     }
 
@@ -1360,719 +972,270 @@
       transform: translateY(1px);
     }
 
-    /* Right Deliberation & Memo Stage */
-    .stage-panel {
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      min-width: 0;
-    }
-
-    .pipeline-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 14px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .pipeline-head {
+    .auth-links {
       display: flex;
       align-items: center;
       justify-content: space-between;
       font-size: 12px;
       color: var(--text-secondary);
+      padding-top: 2px;
     }
 
-    .pipeline-title {
-      font-weight: 600;
+    .text-link {
       color: var(--text-primary);
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 1px;
     }
 
-    .pipeline-svg {
-      width: 100%;
-      height: auto;
+    .text-link:hover {
+      border-bottom-color: var(--text-primary);
+    }
+
+    .demo-disclosure {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 14px;
+    }
+
+    .demo-disclosure summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .demo-disclosure summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .demo-disclosure[open] summary {
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .demo-box {
+      background-color: var(--bg-raised);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+    }
+
+    .demo-creds {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      color: var(--text-secondary);
+    }
+
+    .demo-creds strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .fill-btn {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 4px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .fill-btn:hover {
+      border-color: var(--border-strong);
+    }
+
+    .auth-status {
+      display: none;
+      font-size: 12px;
+      padding: 9px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--verdict-pass-border);
+      background-color: var(--verdict-pass-bg);
+      color: var(--verdict-pass);
+    }
+
+    .auth-status.visible {
       display: block;
     }
 
-    .stage-box {
-      display: none;
-    }
-
-    .stage-box.active {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .idle-card,
-    .running-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 36px 24px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .idle-title {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .idle-desc {
-      font-size: 13px;
-      color: var(--text-secondary);
-      max-width: 440px;
-    }
-
-    /* Executive Memo Output Card */
-    .memo-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .memo-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .memo-eyebrow {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
-
-    .memo-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .secondary-btn {
-      height: 30px;
-      padding: 0 11px;
-      border-radius: 6px;
-      border: 1px solid var(--border-subtle);
-      background-color: var(--bg-raised);
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-    }
-
-    .secondary-btn:hover {
-      border-color: var(--border-strong);
-      background-color: var(--bg-hover);
-    }
-
-    .resolution-headline {
-      font-size: 19px;
-      font-weight: 600;
-      line-height: 1.3;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-    }
-
-    .confidence-block {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .confidence-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-    }
-
-    .confidence-label {
-      color: var(--text-secondary);
-      font-weight: 500;
-    }
-
-    .confidence-val {
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 6px;
-      border-radius: 9999px;
-      background-color: var(--bg-raised);
-      border: 1px solid var(--border-subtle);
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 88%;
-      background-color: var(--text-primary);
-      border-radius: 9999px;
-      transition: width 250ms ease-out;
-    }
-
-    .tradeoff-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    .tradeoff-box {
-      background-color: var(--bg-raised);
-      border: 1px solid var(--border-subtle);
-      border-radius: 6px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .tradeoff-title {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .tradeoff-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .tradeoff-list li {
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      line-height: 1.45;
-      padding-left: 12px;
-      position: relative;
-    }
-
-    .tradeoff-list li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 7px;
-      width: 4px;
-      height: 4px;
-      border-radius: 9999px;
-      background-color: var(--text-muted);
-    }
-
-    /* Governance Judge Verdict Card */
-    .judge-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .judge-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .judge-main {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      flex: 1;
-    }
-
-    .judge-title-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .judge-title {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .verdict-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 2px 10px;
-      border-radius: 9999px;
-      font-size: 12px;
-      font-weight: 500;
-    }
-
-    .verdict-pill--pass {
-      color: var(--verdict-pass);
-      background-color: var(--verdict-pass-bg);
-      border: 1px solid var(--verdict-pass-border);
-    }
-
-    .judge-critique {
-      font-size: 13px;
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
-
-    .ring-wrap {
-      position: relative;
-      width: 72px;
-      height: 72px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .ring-label {
-      position: absolute;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    /* Collapsible Audit Trail Accordion */
-    .audit-accordion {
-      border-top: 1px solid var(--border-subtle);
-      padding-top: 12px;
-    }
-
-    .audit-trigger {
-      width: 100%;
-      background: transparent;
-      border: none;
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 500;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      padding: 4px 0;
-    }
-
-    .audit-panel {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .audit-panel[hidden] {
-      display: none;
-    }
-
-    .advisor-card {
-      background-color: var(--bg-raised);
-      border: 1px solid var(--border-subtle);
-      border-left-width: 2px;
-      border-radius: 6px;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .advisor-card--market { border-left-color: var(--advisor-market); }
-    .advisor-card--finance { border-left-color: var(--advisor-finance); }
-    .advisor-card--operations { border-left-color: var(--advisor-operations); }
-    .advisor-card--risk { border-left-color: var(--advisor-risk); }
-
-    .advisor-card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .advisor-card-tag {
-      font-size: 11px;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    .advisor-card-body {
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      line-height: 1.45;
-    }
-
-    @media (max-width: 1080px) {
-      .workspace-grid {
+    @media (max-width: 960px) {
+      .split-main {
         grid-template-columns: 1fr;
+        padding: 32px 20px;
+        gap: 32px;
       }
-      .brief-panel {
-        border-right: none;
-        border-bottom: 1px solid var(--border-subtle);
-        min-height: auto;
+      .auth-col {
+        justify-content: flex-start;
+      }
+      .auth-card {
+        max-width: 100%;
       }
     }
   </style>
 </head>
 <body>
-  <div class="shell">
-    <aside class="sidebar" aria-label="Primary navigation">
-      <div class="sidebar-top">
-        <a href="#" class="brand-lockup">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.5"></rect>
-            <path d="M12 6.5L17.5 16.5H14.6L12 11.6L9.4 16.5H6.5L12 6.5Z" fill="currentColor"></path>
-            <rect x="10.75" y="14.5" width="2.5" height="2" fill="currentColor"></rect>
-          </svg>
-          <span class="brand-name">Auto-CEO OS</span>
-        </a>
+  <div class="app-frame">
+    <header class="top-header">
+      <a href="#" class="brand-lockup" aria-label="Auto-CEO OS">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.5"></rect>
+          <path d="M12 6.5L17.5 16.5H14.6L12 11.6L9.4 16.5H6.5L12 6.5Z" fill="currentColor"></path>
+          <rect x="10.75" y="14.5" width="2.5" height="2" fill="currentColor"></rect>
+        </svg>
+        <span class="brand-name">Auto-CEO OS</span>
+        <span class="brand-tag mono">v2.4</span>
+      </a>
 
-        <nav class="nav-list">
-          <span class="nav-label">Workspace</span>
-          <a href="#" class="nav-link active" aria-current="page">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="7" height="9" rx="1"></rect>
-              <rect x="14" y="3" width="7" height="5" rx="1"></rect>
-              <rect x="14" y="12" width="7" height="9" rx="1"></rect>
-              <rect x="3" y="16" width="7" height="5" rx="1"></rect>
-            </svg>
-            <span>War Room</span>
-          </a>
-          <a href="../decision-ledger/DecisionLedger.html" class="nav-link">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-              <polyline points="14 2 14 8 20 8"></polyline>
-              <line x1="8" y1="13" x2="16" y2="13"></line>
-              <line x1="8" y1="17" x2="16" y2="17"></line>
-            </svg>
-            <span>Global Ledger</span>
-          </a>
-        </nav>
-      </div>
+      <button type="button" id="themeToggleBtn" class="icon-btn" aria-label="Toggle color theme">
+        <svg id="themeIconSun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg id="themeIconMoon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <span id="themeToggleLabel">Light mode</span>
+      </button>
+    </header>
 
-      <div class="sidebar-status">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span>Board engine online</span>
-      </div>
-    </aside>
-
-    <div class="main-area">
-      <header class="topbar">
-        <div class="breadcrumb">
-          <span>Auto-CEO OS</span>
-          <span>/</span>
-          <span class="breadcrumb-current">Executive War Room</span>
+    <main class="split-main">
+      <section class="showcase-col" aria-label="Platform overview and live session preview">
+        <div class="hero-copy">
+          <h1 class="hero-headline">Executive decision intelligence with built-in governance</h1>
+          <p class="hero-sub">Four specialized AI advisors analyze corporate crises in parallel, a CEO Chair synthesizes the board resolution, and an independent Governance Judge audits every figure.</p>
         </div>
 
-        <div class="topbar-actions">
-          <div id="liveClock" class="clock-pill mono" aria-label="Current UTC time">2026-12-01 17:36:10 UTC</div>
+        <article class="preview-card" aria-label="Live board session preview">
+          <div class="preview-header">
+            <span class="thread-label mono">Thread: Q4_SUPPLY_ALLOCATION</span>
+            <span class="verdict-pill mono">
+              <span class="verdict-dot" aria-hidden="true"></span>
+              Judge verified · 96%
+            </span>
+          </div>
 
-          <button type="button" id="themeToggleBtn" class="icon-btn" aria-label="Toggle color theme">
-            <svg id="themeIconSun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="4"></circle>
-              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-            </svg>
-            <svg id="themeIconMoon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
-            <span id="themeToggleLabel">Light</span>
-          </button>
-
-          <div class="tenant-menu-wrap">
-            <button type="button" id="tenantMenuBtn" class="tenant-btn" aria-expanded="false" aria-haspopup="menu">
-              <span class="tenant-avatar">C1</span>
-              <span>client1</span>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </button>
-
-            <div id="tenantDropdown" class="tenant-dropdown" role="menu">
-              <div class="dropdown-meta">
-                <div class="dropdown-meta-title">client1</div>
-                <div class="dropdown-meta-sub mono">tenant: apex-motors</div>
+          <div class="advisor-grid">
+            <div class="advisor-mini advisor-mini--market">
+              <div class="advisor-mini-head">
+                <span>Market</span>
+                <span class="advisor-mini-metric mono">-4.2% share risk</span>
               </div>
-              <a href="../decision-ledger/DecisionLedger.html" class="dropdown-item" role="menuitem">Session ledger</a>
-              <a href="../sign-in/SignInWorkspaceProvisioning.html" class="dropdown-item" role="menuitem">Sign out</a>
-            </div>
-          </div>
-        </div>
-      </header>
-
-      <div class="workspace-grid">
-        <!-- Left Briefing Panel (400px) -->
-        <section class="brief-panel" aria-label="Brief the board">
-          <div class="panel-header">
-            <h1 class="panel-title">Brief the board</h1>
-            <p class="panel-sub">Select a crisis preset or enter custom enterprise parameters.</p>
-          </div>
-
-          <div class="preset-stack" role="group" aria-label="Example crisis scenarios">
-            <button type="button" class="preset-card active" data-preset="battery">
-              <span class="preset-name">EV battery fire</span>
-              <span class="preset-tag mono">Recall · Mfg</span>
-            </button>
-            <button type="button" class="preset-card" data-preset="drone">
-              <span class="preset-name">Drone storm</span>
-              <span class="preset-tag mono">Port · Air</span>
-            </button>
-            <button type="button" class="preset-card" data-preset="fintech">
-              <span class="preset-name">Fintech breach</span>
-              <span class="preset-tag mono">SOC2 · API</span>
-            </button>
-          </div>
-
-          <form id="briefForm" class="brief-form" action="/convene" method="POST">
-            <div class="field-group">
-              <label class="field-label" for="session_id">Dossier thread ID</label>
-              <input type="text" id="session_id" name="session_id" class="text-input mono" value="BOARD_BRIEF_01" required>
+              <p class="advisor-mini-body">Tier-1 OEM contracts face $18.4M SLA penalty exposure if shipments slip past Nov 18.</p>
             </div>
 
+            <div class="advisor-mini advisor-mini--finance">
+              <div class="advisor-mini-head">
+                <span>Finance</span>
+                <span class="advisor-mini-metric mono">$11.2M cap</span>
+              </div>
+              <p class="advisor-mini-body">Air-freight bridge preserves $34.0M Q4 EBITDA margin against 210 bps spot-rate drag.</p>
+            </div>
+
+            <div class="advisor-mini advisor-mini--operations">
+              <div class="advisor-mini-head">
+                <span>Operations</span>
+                <span class="advisor-mini-metric mono">72h reroute</span>
+              </div>
+              <p class="advisor-mini-body">Rotterdam-to-Leipzig rail corridor clears 68% of backlog without overtime tooling.</p>
+            </div>
+
+            <div class="advisor-mini advisor-mini--risk">
+              <div class="advisor-mini-head">
+                <span>Risk</span>
+                <span class="advisor-mini-metric mono">ISO-22301</span>
+              </div>
+              <p class="advisor-mini-body">Dual-source customs bond mitigates single-port detention and preserves audit compliance.</p>
+            </div>
+          </div>
+
+          <div class="chair-synthesis">
+            <div class="chair-synthesis-head">
+              <span>CEO Chair synthesis</span>
+              <span class="chair-synthesis-meta mono">Consensus 88% · 4/4 aligned</span>
+            </div>
+            <p class="chair-synthesis-text">Approve $7.8M expedited air-and-rail split for Tier-1 OEM SKUs while invoking secondary customs bond; hold $3.4M contingency reserve.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="auth-col" aria-label="Workspace sign in">
+        <div class="auth-card">
+          <div class="auth-card-head">
+            <h2 class="auth-title">Sign in to your workspace</h2>
+            <p class="auth-subtitle">Enter your tenant credentials to access the executive war room.</p>
+          </div>
+
+          <form class="auth-form" id="loginForm" action="/login" method="POST" novalidate>
             <div class="field-group">
-              <label class="field-label" for="scenario">Market and enterprise context</label>
-              <textarea id="scenario" name="scenario" class="textarea-input" rows="3">Apex Motors produces 42,000 EV sedans/quarter at 18.4% gross margin with $310M unrestricted cash and 64% European fleet share.</textarea>
+              <label class="field-label" for="loginUsername">Workspace username</label>
+              <input type="text" id="loginUsername" name="username" class="text-input" placeholder="e.g. client1" autocomplete="username" required>
             </div>
 
             <div class="field-group">
-              <label class="field-label" for="crisis">Triggering crisis event</label>
-              <textarea id="crisis" name="crisis" class="textarea-input" rows="3">Three pack-level thermal runaway incidents reported in Batch 24B cells from Supplier K; EU regulators demand a containment plan within 48 hours.</textarea>
-            </div>
-
-            <div class="field-group">
-              <label class="field-label" for="user_query">Question for the board</label>
-              <textarea id="user_query" name="user_query" class="textarea-input" rows="3">Should we issue an immediate voluntary recall of all 14,200 Batch 24B vehicles or deploy an OTA BMS charge cap while inspecting high-risk VINs?</textarea>
-            </div>
-
-            <button type="submit" id="conveneBtn" class="primary-btn">
-              <span>Convene the board</span>
-            </button>
-          </form>
-        </section>
-
-        <!-- Right Deliberation & Executive Memo Stage -->
-        <section class="stage-panel" aria-label="Deliberation and executive memo stage">
-          <div class="pipeline-card">
-            <div class="pipeline-head">
-              <span class="pipeline-title">Multi-agent deliberation pipeline</span>
-              <span class="mono" id="pipelineStatusText">4 parallel advisors -&gt; CEO Chair -&gt; Judge Audit</span>
-            </div>
-
-            <svg class="pipeline-svg" viewBox="0 0 760 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four parallel advisor nodes feeding CEO Chair and Governance Judge">
-              <!-- Connectors -->
-              <path d="M168 18 H250 C275 18 275 60 300 60" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.25"></path>
-              <path d="M168 46 H240 C268 46 268 60 300 60" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.25"></path>
-              <path d="M168 74 H240 C268 74 268 60 300 60" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.25"></path>
-              <path d="M168 102 H250 C275 102 275 60 300 60" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.25"></path>
-              <path d="M470 60 H560" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5"></path>
-
-              <!-- 4 Advisor Nodes -->
-              <g>
-                <rect x="8" y="6" width="160" height="24" rx="4" fill="var(--bg-raised)" stroke="var(--border-subtle)"></rect>
-                <rect x="8" y="6" width="3" height="24" rx="1.5" fill="var(--advisor-market)"></rect>
-                <text x="20" y="22" fill="var(--text-primary)" font-family="Inter, sans-serif" font-size="11" font-weight="500">Market Advisor</text>
-              </g>
-              <g>
-                <rect x="8" y="34" width="160" height="24" rx="4" fill="var(--bg-raised)" stroke="var(--border-subtle)"></rect>
-                <rect x="8" y="34" width="3" height="24" rx="1.5" fill="var(--advisor-finance)"></rect>
-                <text x="20" y="50" fill="var(--text-primary)" font-family="Inter, sans-serif" font-size="11" font-weight="500">Finance Advisor</text>
-              </g>
-              <g>
-                <rect x="8" y="62" width="160" height="24" rx="4" fill="var(--bg-raised)" stroke="var(--border-subtle)"></rect>
-                <rect x="8" y="62" width="3" height="24" rx="1.5" fill="var(--advisor-operations)"></rect>
-                <text x="20" y="78" fill="var(--text-primary)" font-family="Inter, sans-serif" font-size="11" font-weight="500">Operations Advisor</text>
-              </g>
-              <g>
-                <rect x="8" y="90" width="160" height="24" rx="4" fill="var(--bg-raised)" stroke="var(--border-subtle)"></rect>
-                <rect x="8" y="90" width="3" height="24" rx="1.5" fill="var(--advisor-risk)"></rect>
-                <text x="20" y="106" fill="var(--text-primary)" font-family="Inter, sans-serif" font-size="11" font-weight="500">Risk Advisor</text>
-              </g>
-
-              <!-- CEO Chair Node -->
-              <g>
-                <rect x="300" y="36" width="170" height="48" rx="6" fill="var(--bg-raised)" stroke="var(--border-strong)"></rect>
-                <text x="385" y="57" text-anchor="middle" fill="var(--text-primary)" font-family="Inter, sans-serif" font-size="12" font-weight="600">CEO Chair</text>
-                <text x="385" y="73" text-anchor="middle" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="10">Board Synthesis</text>
-              </g>
-
-              <!-- Judge Audit Node -->
-              <g>
-                <rect x="560" y="36" width="188" height="48" rx="6" fill="var(--bg-raised)" stroke="var(--verdict-pass-border)"></rect>
-                <text x="654" y="57" text-anchor="middle" fill="var(--text-primary)" font-family="Inter, sans-serif" font-size="12" font-weight="600">Governance Judge</text>
-                <text x="654" y="73" text-anchor="middle" fill="var(--verdict-pass)" font-family="JetBrains Mono, monospace" font-size="10">Faithfulness Audit</text>
-              </g>
-            </svg>
-          </div>
-
-          <!-- Idle Stage -->
-          <div id="idleStage" class="stage-box">
-            <div class="idle-card">
-              <h2 class="idle-title">Boardroom ready for briefing</h2>
-              <p class="idle-desc">Submit the crisis dossier on the left to dispatch parallel analysis across Market, Finance, Operations, and Risk.</p>
-            </div>
-          </div>
-
-          <!-- Running Stage -->
-          <div id="runningStage" class="stage-box">
-            <div class="running-card">
-              <h2 class="idle-title">Convening four executive advisors...</h2>
-              <p class="idle-desc mono">Synthesizing CEO Chair resolution and running numerical faithfulness audit.</p>
-            </div>
-          </div>
-
-          <!-- Result Stage -->
-          <div id="resultStage" class="stage-box active">
-            <!-- Executive Memo Output Card -->
-            <article class="memo-card" aria-label="Executive board resolution">
-              <div class="memo-topbar">
-                <span class="memo-eyebrow">Executive board resolution</span>
-                <div class="memo-actions">
-                  <button type="button" id="copyMemoBtn" class="secondary-btn">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                      <rect x="9" y="9" width="13" height="13" rx="2"></rect>
-                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                    </svg>
-                    <span id="copyMemoLabel">Copy as memo</span>
-                  </button>
-                  <button type="button" id="printMemoBtn" class="secondary-btn" onclick="window.print()">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                      <polyline points="6 9 6 2 18 2 18 9"></polyline>
-                      <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
-                      <rect x="6" y="14" width="12" height="8"></rect>
-                    </svg>
-                    <span>Print / PDF</span>
-                  </button>
-                </div>
-              </div>
-
-              <h2 class="resolution-headline" id="resolutionHeadline">
-                Issue targeted Batch 24B voluntary recall alongside an immediate 80% OTA state-of-charge cap
-              </h2>
-
-              <div class="confidence-block">
-                <div class="confidence-row">
-                  <span class="confidence-label">Board consensus confidence</span>
-                  <span class="confidence-val mono" id="confValText">88%</span>
-                </div>
-                <div class="progress-track">
-                  <div class="progress-fill" id="confBarFill" style="width: 88%;"></div>
-                </div>
-              </div>
-
-              <div class="tradeoff-grid">
-                <div class="tradeoff-box">
-                  <h3 class="tradeoff-title">Expected gains</h3>
-                  <ul class="tradeoff-list">
-                    <li>Satisfies EU regulator 48-hour containment mandate without a forced fleet grounding.</li>
-                    <li>Caps direct pack-replacement cash outlay at $48.3M (15.6% of unrestricted cash).</li>
-                    <li>Recovers 74% of Supplier K warranty liability via contractual indemnity clause.</li>
-                  </ul>
-                </div>
-
-                <div class="tradeoff-box">
-                  <h3 class="tradeoff-title">Key risks and trade-offs</h3>
-                  <ul class="tradeoff-list">
-                    <li>Temporary 80% charge ceiling reduces highway range by 18% for 6–9 weeks.</li>
-                    <li>Q4 gross margin compresses by 190 bps due to expedited service-bay labor.</li>
-                    <li>Delayed bay capacity in Germany and Benelux requires 14-day loaner fleet allocation.</li>
-                  </ul>
-                </div>
-              </div>
-            </article>
-
-            <!-- Governance Judge Verdict Card -->
-            <article class="judge-card" aria-label="Governance judge verdict">
-              <div class="judge-top">
-                <div class="judge-main">
-                  <div class="judge-title-row">
-                    <h3 class="judge-title">Governance Judge audit</h3>
-                    <span class="verdict-pill verdict-pill--pass mono">Passed</span>
-                  </div>
-                  <p class="judge-critique">
-                    All quantitative claims in the CEO Chair resolution—including the 14,200 affected VIN count, $48.3M gross recall reserve, 15.6% cash ratio, and 190 bps Q4 margin impact—trace directly to Finance and Operations advisor outputs with zero unsupported extrapolations.
-                  </p>
-                </div>
-
-                <div class="ring-wrap" aria-label="96 percent faithfulness score">
-                  <svg width="72" height="72" viewBox="0 0 72 72">
-                    <circle cx="36" cy="36" r="29" fill="none" stroke="var(--ring-track)" stroke-width="5"></circle>
-                    <circle id="faithRingCircle" cx="36" cy="36" r="29" fill="none" stroke="var(--verdict-pass)" stroke-width="5" stroke-linecap="round" stroke-dasharray="182.21" stroke-dashoffset="7.29" transform="rotate(-90 36 36)"></circle>
+              <label class="field-label" for="loginPassword">Password</label>
+              <div class="input-wrap">
+                <input type="password" id="loginPassword" name="password" class="text-input text-input--password" placeholder="Enter your password" autocomplete="current-password" required>
+                <button type="button" id="togglePasswordBtn" class="eye-toggle" aria-label="Show password" aria-pressed="false">
+                  <svg id="eyeOpenIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
                   </svg>
-                  <span class="ring-label mono">96%</span>
-                </div>
-              </div>
-
-              <div class="audit-accordion">
-                <button type="button" id="auditToggleBtn" class="audit-trigger" aria-expanded="true" aria-controls="auditTrailPanel">
-                  <span>Advisor audit trail (4 parallel briefs)</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="6 9 12 15 18 9"></polyline>
+                  <svg id="eyeClosedIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                    <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path>
+                    <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"></path>
+                    <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path>
+                    <line x1="2" y1="2" x2="22" y2="22"></line>
                   </svg>
                 </button>
-
-                <div id="auditTrailPanel" class="audit-panel">
-                  <div class="advisor-card advisor-card--market">
-                    <div class="advisor-card-head">
-                      <span>Market</span>
-                      <span class="advisor-card-tag mono">64% EU fleet</span>
-                    </div>
-                    <p class="advisor-card-body">Proactive voluntary recall preserves enterprise fleet renewal pipeline; an unannounced OTA cap risks 9% Q1 churn.</p>
-                  </div>
-
-                  <div class="advisor-card advisor-card--finance">
-                    <div class="advisor-card-head">
-                      <span>Finance</span>
-                      <span class="advisor-card-tag mono">$48.3M gross</span>
-                    </div>
-                    <p class="advisor-card-body">Net cost after 74% Supplier K recovery is $12.6M, keeping unrestricted cash above $297M and preserving debt covenants.</p>
-                  </div>
-
-                  <div class="advisor-card advisor-card--operations">
-                    <div class="advisor-card-head">
-                      <span>Operations</span>
-                      <span class="advisor-card-tag mono">14,200 VINs</span>
-                    </div>
-                    <p class="advisor-card-body">OTA 80% BMS limit deploys in 4 hours; physical pack swaps clear 2,100 vehicles/week across 38 EU service hubs.</p>
-                  </div>
-
-                  <div class="advisor-card advisor-card--risk">
-                    <div class="advisor-card-head">
-                      <span>Risk</span>
-                      <span class="advisor-card-tag mono">48h EU SLA</span>
-                    </div>
-                    <p class="advisor-card-body">Joint OTA + recall filing eliminates criminal negligence exposure under EU Type-Approval Regulation 2018/858.</p>
-                  </div>
-                </div>
               </div>
-            </article>
+            </div>
+
+            <div id="authStatus" class="auth-status" role="status"></div>
+
+            <button type="submit" class="primary-btn">Sign in</button>
+          </form>
+
+          <div class="auth-links">
+            <span>New enterprise tenant?</span>
+            <a href="#provision" id="createTenantLink" class="text-link">Create tenant account</a>
           </div>
-        </section>
-      </div>
-    </div>
+
+          <details class="demo-disclosure">
+            <summary>
+              <span>Demo workspace credentials</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="demo-box">
+              <div class="demo-creds mono">
+                <span>user: <strong>client1</strong></span>
+                <span>pass: <strong>admin</strong></span>
+              </div>
+              <button type="button" id="fillDemoBtn" class="fill-btn">Fill</button>
+            </div>
+          </details>
+        </div>
+      </section>
+    </main>
   </div>
 
   <script>
@@ -2090,11 +1253,11 @@
         if (next === 'dark') {
           sunIcon.style.display = 'inline-block';
           moonIcon.style.display = 'none';
-          themeToggleLabel.textContent = 'Light';
+          themeToggleLabel.textContent = 'Light mode';
         } else {
           sunIcon.style.display = 'none';
           moonIcon.style.display = 'inline-block';
-          themeToggleLabel.textContent = 'Dark';
+          themeToggleLabel.textContent = 'Dark mode';
         }
         try {
           localStorage.setItem(THEME_KEY, next);
@@ -2112,113 +1275,35 @@
         applyTheme(current === 'dark' ? 'light' : 'dark');
       });
 
-      // Live UTC Clock
-      const liveClock = document.getElementById('liveClock');
-      function updateClock() {
-        const now = new Date();
-        const iso = now.toISOString().replace('T', ' ').slice(0, 19) + ' UTC';
-        liveClock.textContent = iso;
-      }
-      updateClock();
-      setInterval(updateClock, 1000);
+      const passwordInput = document.getElementById('loginPassword');
+      const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+      const eyeOpenIcon = document.getElementById('eyeOpenIcon');
+      const eyeClosedIcon = document.getElementById('eyeClosedIcon');
 
-      // Tenant dropdown
-      const tenantMenuBtn = document.getElementById('tenantMenuBtn');
-      const tenantDropdown = document.getElementById('tenantDropdown');
-      tenantMenuBtn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        const open = tenantDropdown.classList.toggle('open');
-        tenantMenuBtn.setAttribute('aria-expanded', String(open));
-      });
-      document.addEventListener('click', function () {
-        tenantDropdown.classList.remove('open');
-        tenantMenuBtn.setAttribute('aria-expanded', 'false');
+      togglePasswordBtn.addEventListener('click', function () {
+        const isHidden = passwordInput.type === 'password';
+        passwordInput.type = isHidden ? 'text' : 'password';
+        togglePasswordBtn.setAttribute('aria-pressed', String(isHidden));
+        togglePasswordBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+        eyeOpenIcon.style.display = isHidden ? 'none' : 'block';
+        eyeClosedIcon.style.display = isHidden ? 'block' : 'none';
       });
 
-      // Example Presets
-      const presets = {
-        battery: {
-          session_id: 'BOARD_BRIEF_01',
-          scenario: 'Apex Motors produces 42,000 EV sedans/quarter at 18.4% gross margin with $310M unrestricted cash and 64% European fleet share.',
-          crisis: 'Three pack-level thermal runaway incidents reported in Batch 24B cells from Supplier K; EU regulators demand a containment plan within 48 hours.',
-          user_query: 'Should we issue an immediate voluntary recall of all 14,200 Batch 24B vehicles or deploy an OTA BMS charge cap while inspecting high-risk VINs?'
-        },
-        drone: {
-          session_id: 'DRONE_STORM_04',
-          scenario: 'Meridian Aero operates 18 regional air-freight hubs handling $92M/month in cold-chain medical biologics under 99.4% SLA commitments.',
-          crisis: 'Severe solar-flare GPS jamming and localized drone incursion have halted autonomous night landings across 4 primary Benelux corridors.',
-          user_query: 'Should we ground all autonomous sorties for 36 hours or shift priority payloads to manned charter turboprops at 2.4x unit cost?'
-        },
-        fintech: {
-          session_id: 'FINTECH_BREACH_09',
-          scenario: 'Helion Pay processes $1.8B/month in B2B treasury settlements for 420 enterprise CFOs under SOC2 Type II and PCI-DSS 4.0.',
-          crisis: 'Anomalous token replay detected on a legacy webhook worker; 38 enterprise tenants had read-only settlement metadata exposed for 19 minutes.',
-          user_query: 'Should we rotate all tenant API keys immediately with a 2-hour maintenance window or perform rolling zero-downtime revocation?'
-        }
-      };
-
-      const sessionInput = document.getElementById('session_id');
-      const scenarioInput = document.getElementById('scenario');
-      const crisisInput = document.getElementById('crisis');
-      const queryInput = document.getElementById('user_query');
-
-      document.querySelectorAll('.preset-card').forEach(function (card) {
-        card.addEventListener('click', function () {
-          document.querySelectorAll('.preset-card').forEach(function (c) { c.classList.remove('active'); });
-          card.classList.add('active');
-          const p = presets[card.getAttribute('data-preset')];
-          if (p) {
-            sessionInput.value = p.session_id;
-            scenarioInput.value = p.scenario;
-            crisisInput.value = p.crisis;
-            queryInput.value = p.user_query;
-          }
-        });
+      const fillDemoBtn = document.getElementById('fillDemoBtn');
+      const usernameInput = document.getElementById('loginUsername');
+      fillDemoBtn.addEventListener('click', function () {
+        usernameInput.value = 'client1';
+        passwordInput.value = 'admin';
+        usernameInput.focus();
       });
 
-      // Audit Trail Accordion
-      const auditToggleBtn = document.getElementById('auditToggleBtn');
-      const auditTrailPanel = document.getElementById('auditTrailPanel');
-      auditToggleBtn.addEventListener('click', function () {
-        const isHidden = auditTrailPanel.hasAttribute('hidden');
-        if (isHidden) {
-          auditTrailPanel.removeAttribute('hidden');
-          auditToggleBtn.setAttribute('aria-expanded', 'true');
-        } else {
-          auditTrailPanel.setAttribute('hidden', '');
-          auditToggleBtn.setAttribute('aria-expanded', 'false');
-        }
-      });
-
-      // Copy Memo
-      const copyMemoBtn = document.getElementById('copyMemoBtn');
-      const copyMemoLabel = document.getElementById('copyMemoLabel');
-      copyMemoBtn.addEventListener('click', function () {
-        const headline = document.getElementById('resolutionHeadline').textContent.trim();
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText('[' + sessionInput.value + '] ' + headline).catch(function () {});
-        }
-        copyMemoLabel.textContent = 'Copied';
-        setTimeout(function () {
-          copyMemoLabel.textContent = 'Copy as memo';
-        }, 1600);
-      });
-
-      // Form Submit -> Running -> Result transition
-      const briefForm = document.getElementById('briefForm');
-      const idleStage = document.getElementById('idleStage');
-      const runningStage = document.getElementById('runningStage');
-      const resultStage = document.getElementById('resultStage');
-
-      briefForm.addEventListener('submit', function (e) {
+      const loginForm = document.getElementById('loginForm');
+      const authStatus = document.getElementById('authStatus');
+      loginForm.addEventListener('submit', function (e) {
         e.preventDefault();
-        idleStage.classList.remove('active');
-        resultStage.classList.remove('active');
-        runningStage.classList.add('active');
-        setTimeout(function () {
-          runningStage.classList.remove('active');
-          resultStage.classList.add('active');
-        }, 650);
+        const user = usernameInput.value.trim() || 'client1';
+        authStatus.textContent = 'Authenticated as "' + user + '". Routing to Executive War Room...';
+        authStatus.classList.add('visible');
       });
     })();
   </script>
